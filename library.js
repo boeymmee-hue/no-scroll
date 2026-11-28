@@ -24,9 +24,9 @@ function palette(book) {
 function lessonArtwork(id) {
   const symbol = stepSymbols[lessonStepSymbols[id]?.[0]] || stepSymbols.book;
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 150" fill="none" stroke="#111" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M20 20Q76 16 139 22L138 130Q76 134 19 128Z" fill="white" stroke-width="3"/>
-    <path d="M25 27L132 26 133 123 26 124Z" stroke-width="1.2"/>
-    <g transform="translate(37 33) scale(3.6)" stroke-width="1.1"><path d="${symbol}"/></g>
+    <path d="M20 20Q46 15 78 20T139 22Q143 52 139 79T138 130Q108 136 77 131T19 128Q15 98 19 68T20 20Z" fill="white" stroke-width="4.8"/>
+    <path d="M25 27Q78 23 132 26Q137 72 133 123Q78 127 26 124Q22 76 25 27Z" stroke-width="2.4"/>
+    <g transform="translate(37 33) scale(3.6)" stroke-width="1.65"><path d="${symbol}"/></g>
     <path d="M8 32l-5-5M146 17l5-8M145 142l9 3" stroke-width="2"/>
   </svg>`;
   return 'data:image/svg+xml,' + encodeURIComponent(svg);

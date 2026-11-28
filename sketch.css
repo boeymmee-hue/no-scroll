@@ -76,7 +76,7 @@ button,input,textarea { font-family:inherit; }
 .book-spine:hover,.book-spine:focus-visible { color:#fff; background:#222; filter:none; transform:translateY(-9px) rotate(-3deg) !important; }
 .book-spine:hover::before,.book-spine:hover::after { border-color:#fff; }
 .kids-zone { max-width:1120px; padding:35px 30px; margin:28px auto 35px; background:#fff; border:3px solid #111; border-radius:9px 3px 5px 12px; box-shadow:5px 5px #111; }
-.kids-gateway { min-height:180px; margin-bottom:20px; padding-right:220px; background:url('sketch-kids.svg') right center / 200px auto no-repeat; }
+.kids-gateway { min-height:180px; margin-bottom:20px; padding-right:220px; background:url('sketch-kids.svg?v=2') right center / 200px auto no-repeat; }
 .kids-zone .kids-badges span { color:#111; background:#fff; border:1.5px solid #111; border-radius:4px; }
 .kids-footnote { color:#555; font-size:13px; }
 footer,footer > p,footer > span { color:#444; border-color:#222; }
@@ -133,3 +133,28 @@ input[type="checkbox"] { accent-color:#111 !important; }
 .journey-progress::-webkit-progress-bar,#time-progress::-webkit-progress-bar { background:#eee; }
 .journey-progress::-webkit-progress-value,#time-progress::-webkit-progress-value { background:repeating-linear-gradient(45deg,#111 0 3px,#555 3px 5px); }
 .journey-progress::-moz-progress-bar,#time-progress::-moz-progress-bar { background:#222; }
+
+/* Bolder, gently wandering ink edges; lettering stays undistorted. */
+:root { --sketch-edge:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22120%22%20height%3D%22120%22%20viewBox%3D%220%200%20120%20120%22%3E%3Cpath%20d%3D%22M13%206%20Q24%203%2037%206%20T62%206%20T87%206%20Q105%203%20112%209%20Q117%2018%20113%2032%20T114%2058%20T113%2084%20Q118%20105%20110%20112%20Q100%20117%2084%20113%20T58%20114%20T32%20113%20Q12%20117%207%20110%20Q3%20100%206%2084%20T6%2058%20T6%2032%20Q2%2012%2013%206Z%22%20fill%3D%22none%22%20stroke%3D%22%23111%22%20stroke-width%3D%225%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E"); }
+.shelf-bay,.daily-plan,.kids-zone,.library-toolbar .search,.library .tabs button,.library .filter-extras button,
+.park-ticket,.primary,.route-dice,.hour-choices,.daily-stops button,
+#manual,#about,#tool-dialog,#manual .close,#about .close,#tool-dialog .close,
+#manual .chapter-card,#manual .skill-check,#manual .session-panel,#manual .project-journey,#manual .creation-notes,#manual .tip,
+.tool-kit-row,#manual .step figure,.resource-card,.lesson-clip,.resource-symbol,
+.tool-source-link,.resource-card .resource-open,#manual .note-field textarea {
+ border:4px solid #111;
+ border-image:var(--sketch-edge) 12 / 7px / 1px stretch;
+}
+.library .tabs button.active,.library .filter-extras button[aria-pressed="true"],.hour-choices button[aria-pressed="true"] { border-radius:8px 13px 7px 12px; }
+.book-spine { border-width:3px; border-image:var(--sketch-edge) 12 / 5px / 1px stretch; box-shadow:2px 1px #111; }
+.book-spine::before,.book-spine::after { border-width:2px; border-radius:50%; transform:rotate(-2deg); }
+.spine-slot:nth-child(2n) .book-spine::before,.spine-slot:nth-child(2n) .book-spine::after { transform:rotate(3deg); }
+.shelf-bay h3 { border-bottom:3px solid #111; border-radius:0 0 48% 7%; }
+.spine-slot::after { border-width:3px; border-radius:45% 6% 30% 9%; height:11px; }
+#manual .manual-header { border-bottom:4px solid #111; border-radius:0 0 44% 2% / 0 0 6px 3px; }
+.step-symbol { stroke-width:2.4px; }
+#manual .progress-track { border:2px solid #111; border-radius:6px 3px 8px 4px; }
+.library .filters,footer { border-width:3px; border-radius:0 0 36% 5%; }
+.shelf-bay:nth-child(even) { transform:rotate(.25deg); }
+.shelf-bay:nth-child(odd) { transform:rotate(-.25deg); }
+@media(max-width:650px) { .shelf-bay { transform:none !important; } .library .tabs button { padding:7px 10px; } }
