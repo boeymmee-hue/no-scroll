@@ -2,7 +2,7 @@
 
 把時間，放回手裡。A little library for a more hands-on life.
 
-A responsive, illustrated Traditional Chinese bookshelf with English chapter titles. The library has 100 books in 10 color-coded categories, with 183 chapters in total. Each chapter includes materials, estimated practice time, illustrated steps and a concrete completion check. The children’s category includes 13 books and age guidance.
+A responsive, illustrated Traditional Chinese bookshelf with English chapter titles. The library has 100 books in 10 labelled categories, with 183 chapters in total. Each chapter includes materials, estimated practice time, illustrated steps and a concrete completion check. The children’s category includes 13 books and age guidance.
 
 ## Open or publish
 
@@ -40,3 +40,7 @@ The library castle and children's enchanted garden use built-in ImageGen. Chapte
 
 - `assets/library-realm.jpg` — Use case stylized-concept. Wide landscape 3:2 3D storybook theme-park attraction banner, an elegant miniature fairy-tale library plaza named only through its visual objects. Handcrafted matte clay and painted wood, warm golden architectural lights, rounded deep purple turret roofs, antique peach and cream stone, an oversized open book sculpture at right with little golden star-shaped lamps, little stairways and trimmed gardens, dusk lavender atmosphere. Straight-on view from above slightly, attractive tactile dimensional detail with soft shadows. Architecture and main object clustered at right two thirds, left one third mostly quiet dark plum atmosphere fading to darker at bottom left for UI text overlay. No letters, text, logos, people, signs or frames.
 - `assets/kids-realm.jpg` — Use case stylized-concept. Wide landscape 3:2 3D storybook theme-park children's enchanted garden attraction banner. At right a charming stylized rounded purple-and-cream owl with tiny gold star on a pointed wizard hat, sitting at the door of a miniature mushroom cottage, small lanterns, peach toadstools, soft sage foliage, gold stepping stones and carved wooden toy details. Warm golden light in lavender twilight. Tactile clay and painted wood, richly dimensional handcrafted miniature, soft shadows. Keep left third muted dark plum for text overlay. No written text, logos, people or UI.
+
+## Monochrome sketch edition
+
+The active theme is sketch.css, with Patrick Hand and LXGW WenKai TC fonts, thick irregular ink borders and original SVG shelf and children’s illustrations. Chapter cover icons are derived from the existing technique line drawings in step-art.js. Category labels and symbols replace color coding. Existing progress, tools, video resources and music controls are preserved. Earlier park images remain archived in assets but are hidden by this theme. Keep sketch.css, sketch-shelf.svg, sketch-kids.svg and sketch-favicon.svg in the site root.

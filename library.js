@@ -22,17 +22,12 @@ function palette(book) {
 }
 
 function lessonArtwork(id) {
-  const book = BOOKS.find(item => item.id === id);
-  if (id <= 100 && !book.revised) return 'assets/book-' + String(id).padStart(2, '0') + '.svg?v=realm-2';
-  const [light, ink, shade, icon] = palette(book);
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 165">
-    <defs><linearGradient id="clay" x2=".8" y2="1"><stop stop-color="#fff0cb"/><stop offset=".55" stop-color="${light}"/><stop offset="1" stop-color="${shade}"/></linearGradient></defs>
-    <ellipse cx="100" cy="140" rx="65" ry="9" fill="#432843" opacity=".2"/>
-    <rect x="33" y="31" width="134" height="101" rx="25" fill="${shade}"/>
-    <rect x="33" y="22" width="134" height="100" rx="25" fill="url(#clay)" stroke="#fff1cd" stroke-width="2"/>
-    <rect x="40" y="29" width="120" height="86" rx="20" fill="none" stroke="#fff1cd" opacity=".5"/>
-    <text x="100" y="89" text-anchor="middle" font-size="49" fill="${ink}" font-family="serif">${icon}</text>
-    <path d="M166 14l4 8 8 4-8 4-4 8-4-8-8-4 8-4z" fill="#fff0bf"/>
+  const symbol = stepSymbols[lessonStepSymbols[id]?.[0]] || stepSymbols.book;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 150" fill="none" stroke="#111" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M20 20Q76 16 139 22L138 130Q76 134 19 128Z" fill="white" stroke-width="3"/>
+    <path d="M25 27L132 26 133 123 26 124Z" stroke-width="1.2"/>
+    <g transform="translate(37 33) scale(3.6)" stroke-width="1.1"><path d="${symbol}"/></g>
+    <path d="M8 32l-5-5M146 17l5-8M145 142l9 3" stroke-width="2"/>
   </svg>`;
   return 'data:image/svg+xml,' + encodeURIComponent(svg);
 }
@@ -60,9 +55,9 @@ function renderShelves(topics) {
   $('#books').innerHTML = Object.keys(shelfColors).map(group => {
     const items = topics.filter(topic => topic.shelf === group);
     if (!items.length) return '';
-    const [light, ink, shade] = shelfColors[group];
+    const [light, ink, shade, symbol] = shelfColors[group];
     return `<section class="shelf-bay" style="--spine-light:${light};--spine-ink:${ink};--spine-shade:${shade}">
-      <h3><span class="shelf-key" aria-hidden="true"></span>${group}<small>${items.length} 本</small></h3>
+      <h3><span class="shelf-key" aria-hidden="true">${symbol}</span>${group}<small>${items.length} 本</small></h3>
       <ul class="spine-line">${items.map(renderSpine).join('')}</ul>
     </section>`;
   }).join('');
